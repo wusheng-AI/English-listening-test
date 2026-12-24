@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>基础词汇（70－73）听写</title>
+<style>
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  background: #f5f6f8;
+  color: #1f2937;
+  line-height: 1.6;
+}
+
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 16px 64px;
+}
+
+header h1 {
+  margin: 0 0 6px;
+  font-size: 24px;
+  line-height: 1.3;
+}
+
+.sub,
+.note {
+  margin: 0;
+  color: #667085;
+  font-size: 14px;
+}
+
+.note {
+  margin-top: 4px;
+  font-size: 13px;
+}
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  margin-bottom: 12px;
+  background: #f5f6f8;
+  border-bottom: 1px solid #e4e7ec;
+}
+
+.progress-area {
+  flex: 1;
+  min-width: 0;
+}
+
+.progress-text {
+  margin-bottom: 6px;
+  color: #475467;
+  font-size: 13px;
+}
+
+.progress-track {
+  height: 5px;
+  overflow: hidden;
+  background: #e4e7ec;
+  border-radius: 3px;
+}
+
+.progress-fill {
+  width: 0;
+  height: 100%;
+  background: #2563eb;
+  transition: width .2s;
+}
+
+.btn {
+  flex: 0 0 auto;
+  padding: 9px 18px;
+  border: 1px solid #2563eb;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #1d4ed8;
+}
+
+.btn:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+.questions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: #fff;
+  border: 1px solid #e4e7ec;
+  border-radius: 8px;
+}
+
+.q {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) 240px;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid #eef1f5;
+}
+
+.q:last-child {
+  border-bottom: 0;
+}
+
+.num {
+  color: #8b95a4;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.prompt {
+  font-size: 15px;
+  color: #1f2937;
+}
+
+.pos {
+  margin-right: 6px;
+  color: #2563eb;
+  font-family: "Times New Roman", Georgia, serif;
+  font-weight: 700;
+}
+
+.ans {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #fff;
+  color: #111827;
+  font: inherit;
+  font-size: 15px;
+}
+
+.ans:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, .15);
+}
+
+.result-title {
+  margin: 0 0 12px;
+  font-size: 20px;
+}
+
+.score-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 18px;
+  background: #fff;
+  border: 1px solid #e4e7ec;
+  border-radius: 8px;
+}
+
+.score {
+  color: #2563eb;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.score-label {
+  display: block;
+  color: #667085;
+  font-size: 12px;
+}
+
+.stats {
+  color: #475467;
+  font-size: 14px;
+}
+
+.btn-secondary {
+  border-color: #cbd5e1;
+  background: #fff;
+  color: #1f2937;
+}
+
+.btn-secondary:hover {
+  background: #f8fafc;
+}
+
+.advice {
+  margin-top: 14px;
+  padding: 14px 16px;
+  background: #fff;
+  border: 1px solid #e4e7ec;
+  border-left: 4px solid #2563eb;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.advice p {
+  margin: 0 0 6px;
+}
+
+.advice p:last-child {
+  margin-bottom: 0;
+}
+
+.result-section {
+  margin: 26px 0 10px;
+  font-size: 18px;
+}
+
+.hint {
+  margin-left: 8px;
+  color: #667085;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.wrong-list {
+  display: grid;
+  gap: 10px;
+}
+
+.wrong-item {
+  padding: 12px 14px;
+  background: #fff;
+  border: 1px solid #e4e7ec;
+  border-radius: 8px;
+}
+
+.wrong-head {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.wrong-head .prompt {
+  font-size: 14px;
+}
+
+.answer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed #e4e7ec;
+}
+
+.label {
+  display: block;
+  margin-bottom: 2px;
+  color: #667085;
+  font-size: 12px;
+}
+
+.spell {
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: 21px;
+  font-weight: 700;
+  word-break: break-all;
+}
+
+.spell.user {
+  color: #1f2937;
+}
+
+.spell.correct {
+  color: #15803d;
+}
+
+.blank {
+  color: #b91c1c;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ch-bad {
+  padding: 0 1px;
+  color: #b91c1c;
+  background: #fee2e2;
+  border-bottom: 2px solid #b91c1c;
+}
+
+.ch-miss {
+  padding: 0 1px;
+  color: #15803d;
+  background: #dcfce7;
+  border-bottom: 2px solid #15803d;
+}
+
+.ch-ok {
+  color: #15803d;
+}
+
+.muted {
+  margin: 0;
+  color: #667085;
+  font-size: 14px;
+}
+
+.bank-wrap {
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid #e4e7ec;
+  border-radius: 8px;
+}
+
+.bank-table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.bank-table th,
+.bank-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid #eef1f5;
+  text-align: left;
+  vertical-align: top;
+}
+
+.bank-table th {
+  background: #f8fafc;
+  color: #475467;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.bank-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.bank-table .word {
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.bank-table .is-wrong {
+  background: #fef2f2;
+}
+
+@media (max-width: 640px) {
+  .wrap {
+    padding: 20px 12px 48px;
+  }
+
+  .toolbar {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+
+  .q {
+    grid-template-columns: 28px minmax(0, 1fr);
+    align-items: start;
+    padding: 11px 12px;
+  }
+
+  .q .num {
+    grid-row: 1 / span 2;
+    padding-top: 1px;
+  }
+
+  .q .prompt,
+  .q .ans {
+    grid-column: 2;
+  }
+
+  .answer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>基础词汇（70－73）听写</h1>
+    <p class="sub">中译英 · 随机 60 题 · 词性提示 · 无音标</p>
+    <p class="note">全部写完后点击“提交并批改”；未作答按错误计算。</p>
+  </header>
+
+  <main id="quiz">
+    <div class="toolbar">
+      <div class="progress-area">
+        <div id="progressText" class="progress-text">已填写 0 / 60</div>
+        <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+      </div>
+      <button id="submitBtn" class="btn" type="button">提交并批改</button>
+    </div>
+    <ol id="questionList" class="questions"></ol>
+  </main>
+
+  <section id="result" hidden>
+    <h2 class="result-title">批改结果</h2>
+
+    <div class="score-box">
+      <div>
+        <span id="scoreLabel" class="score-label">正确率</span>
+        <span id="score" class="score">0%</span>
+      </div>
+      <div id="stats" class="stats"></div>
+      <button id="retryBtn" class="btn btn-secondary" type="button">重新随机 60 题</button>
+    </div>
+
+    <div id="advice" class="advice"></div>
+
+    <h2 class="result-section">错题显示</h2>
+    <div id="wrongList" class="wrong-list"></div>
+
+    <h2 class="result-section">词库（共 222 个单词）<span class="hint">红色行为本次错题</span></h2>
+    <div class="bank-wrap">
+      <table class="bank-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>单词</th>
+            <th>词性</th>
+            <th>中文释义</th>
+          </tr>
+        </thead>
+        <tbody id="bankBody"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<script>
+const TOTAL = 60;
+
+const RAW = `
+calendar|n.|日历；日程表
+daytime|n.|白天，日间
+meeting|n.|会议；集会
+video|n.|视频；录像
+taxi|n.|出租车
+travel|v. / n.|旅行，游历；旅行
+agent|n.|代理人；经纪人
+teenager|n.|青少年（13–19 岁）
+normal|adj.|正常的，普通的
+unless|conj.|除非，如果不
+certainly|adv.|当然；肯定地
+wallet|n.|钱包，皮夹
+mile|n.|英里
+England|n.|英格兰；英国
+pepper|n.|胡椒粉；辣椒
+fill|v.|填满，装满
+oven|n.|烤箱，烤炉
+plate|n.|盘子，碟子
+gravy|n.|肉汁，调味卤汁
+temperature|n.|温度；体温
+exam|n.|考试（examination 缩写）
+flu|n.|流感
+another|adj. / pron.|另一个
+until|prep. / conj.|直到……为止
+hang|v.|悬挂，吊；闲逛
+the|art.|这/那（定冠词）
+weekday|n.|工作日（周一至周五）
+open|v. / adj.|打开；开着的
+door|n.|门
+kindness|n.|善良，善意
+clever|adj.|聪明的，机灵的
+madam|n.|夫人，女士
+rubbish|n.|垃圾；废话
+fold|v.|折叠
+mess|n.|脏乱；混乱
+throw|v.|扔，抛
+all|adj. / pron.|全部，所有
+shirt|n.|衬衫
+pass|v.|传递；通过
+borrow|v.|借入，借来
+lend|v.|借出，借给
+used|adj.|用过的；习惯于
+care|n. / v.|关心，照顾；在意
+feeling|n.|感觉，感受
+joy|n.|欢乐，高兴
+owner|n.|主人，物主
+try|v.|尝试，努力
+fix|v.|修理；固定
+broken|adj.|破损的，坏了的
+wheel|n.|轮子，车轮
+letter|n.|信；字母
+set|v. / n.|放置；设置；一套
+blind|adj.|失明的，盲的
+deaf|adj.|聋的
+knife|n.|刀，小刀
+cut|v.|切，割
+give|v.|给，给予
+nurse|n.|护士
+clean|v. / adj.|打扫；干净的
+cheer|v.|欢呼，加油
+volunteer|n. / v.|志愿者；自愿
+come|v.|来
+put|v.|放，放置
+sign|n. / v.|标志；符号；签名
+notice|v. / n.|注意到；通知
+hand|n. / v.|手；递交
+call|v.|打电话；呼叫
+hit|v.|击打，碰撞
+right|n. / adj.|右边；正确的
+herself|pron.|她自己
+sick|adj.|生病的；恶心的
+knee|n.|膝盖
+nosebleed|n.|鼻出血，流鼻血
+sunburned|adj.|晒伤的
+ourselves|pron.|我们自己
+climber|n.|登山者，攀爬者
+risk|n. / v.|风险；冒险
+kilogram|n.|千克，公斤
+rock|n.|岩石
+run|v.|跑，奔跑
+fever|n.|发烧，发热
+lie|v.|躺；位于；说谎
+rest|n. / v.|休息
+cough|n. / v.|咳嗽
+toothache|n.|牙痛
+headache|n.|头痛
+break|v. / n.|打破；折断；休息
+hurt|v.|使受伤；疼
+passenger|n.|乘客
+off|adv. / prep.|离开；关掉
+get|v.|得到；到达
+to|prep.|到；向
+trouble|n.|麻烦，困难
+himself|pron.|他自己
+careful|adj.|小心的，仔细的
+step|n. / v.|脚步；步骤；踩
+in|prep.|在……里面
+halfway|adv. / adj.|在中途；半路的
+else|adv.|其他，另外
+matter|n. / v.|事情；要紧
+sore|adj.|疼痛的，酸痛的
+stomach|n.|胃，腹部
+stomachache|n.|胃痛，腹痛
+foot|n.|脚；英尺（复数 feet）
+neck|n.|脖子
+throat|n.|喉咙
+finger|n.|手指
+hate|v.|讨厌，憎恨
+chore|n.|家务杂活
+while|conj.|当……时候；而
+snack|n.|小吃，零食
+stress|n.|压力
+anyway|adv.|无论如何，不管怎样
+fair|adj.|公平的
+unfair|adj.|不公平的
+fairness|n.|公平
+since|conj. / prep.|自从；既然
+neighbor|n.|邻居
+educational|adj.|有教育意义的
+plan|n. / v.|计划
+hope|v. / n.|希望
+stand|v.|站立；忍受
+comedy|n.|喜剧
+meaningless|adj.|无意义的
+cartoon|n.|卡通，动画片
+culture|n.|文化
+rich|adj.|富有的；丰富的
+might|v.|modal；可能，也许
+main|adj.|主要的
+film|n.|电影
+lose|v.|失去；丢失
+be|v.|是
+forward|adv.|向前
+print|v.|打印；印刷
+sad|adj.|难过的，伤心的
+glad|adj.|高兴的
+glue|n.|胶水
+without|prep.|没有
+hear|v.|听见
+housewarming|n.|乔迁聚会
+opening|n.|开幕式；开口
+concert|n.|音乐会
+headmaster|n.|校长
+event|n.|事件；活动
+guest|n.|客人
+cheese|n.|奶酪
+popcorn|n.|爆米花
+corn|n.|玉米
+machine|n.|机器
+dig|v.|挖
+hole|n.|洞
+sandwich|n.|三明治
+butter|n.|黄油
+turkey|n.|火鸡
+lettuce|n.|生菜，莴苣
+piece|n.|片，块
+Thanksgiving|n.|感恩节
+autumn|n.|秋天
+traveler|n.|旅行者
+holiday|n.|假期
+word|n.|单词；话语
+blender|n.|搅拌机
+turn|v.|转动
+peel|v.|削皮
+pour|v.|倒，倾倒
+yogurt|n.|酸奶
+honey|n.|蜂蜜
+watermelon|n.|西瓜
+spoon|n.|勺
+pot|n.|锅
+salt|n.|盐
+sugar|n.|糖
+sky|n.|天空
+rocket|n.|火箭
+space|n.|太空；空间
+human|n. / adj.|人；人类的
+already|adv.|已经
+factory|n.|工厂
+over|prep.|在……上方；超过
+believe|v.|相信
+even|adv.|甚至
+shape|n.|形状
+fall|v.|落下；跌倒
+look|v.|看
+during|prep.|在……期间
+weekly|adj. / adv.|每周的（地）
+school|n.|学校
+own|adj. / v.|自己的；拥有
+personal|adj.|个人的
+paper|n.|纸；论文
+future|n.|未来
+planet|n.|行星
+earth|n.|地球；泥土
+plant|n. / v.|植物；种植
+part|n.|部分
+play|v.|玩；演奏
+peace|n.|和平
+sea|n.|海
+education|n.|教育
+medicine|n.|药；医学
+article|n.|文章
+send|v.|发送，寄
+team|n.|队伍
+foreign|adj.|外国的
+able|adj.|能够的
+beginning|n.|开始，开端
+at|prep.|在（地点/时刻）
+write|v.|写
+themselves|pron.|他们自己
+have|v.|有；吃
+hobby|n.|爱好
+dress|n. / v.|连衣裙；穿衣
+take|v.|拿；带走
+army|n.|军队
+grow|v.|成长；种植
+computer|n.|电脑
+doctor|n.|医生
+engineer|n.|工程师
+violinist|n.|小提琴手
+pilot|n.|飞行员
+pianist|n.|钢琴家
+scientist|n.|科学家
+`;
+
+const WORDS = RAW.trim().split(/\r?\n/).map(line => {
+  const [word, pos, cn] = line.split('|');
+  return { word, pos, cn };
+});
+
+const $ = selector => document.querySelector(selector);
+
+let questions = [];
+
+function shuffle(list) {
+  const arr = list.slice();
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function esc(value) {
+  return String(value).replace(/[&<>"']/g, ch => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[ch]));
+}
+
+function formatPercent(value) {
+  return `${Number.isInteger(value) ? value : value.toFixed(1)}%`;
+}
+
+function startQuiz() {
+  questions = shuffle(WORDS).slice(0, TOTAL);
+
+  $('#result').hidden = true;
+  $('#quiz').hidden = false;
+
+  $('#questionList').innerHTML = questions.map((item, index) => {
+    return `<li class="q">
+      <span class="num">${String(index + 1).padStart(2, '0')}</span>
+      <span class="prompt"><span class="pos">${esc(item.pos)}</span>${esc(item.cn)}</span>
+      <input class="ans" id="answer-${index}" data-index="${index}" type="text"
+        lang="en" placeholder="输入英文单词" autocomplete="off" autocapitalize="off"
+        autocorrect="off" spellcheck="false" aria-label="第 ${index + 1} 题：${esc(item.cn)}">
+    </li>`;
+  }).join('');
+
+  updateProgress();
+  window.scrollTo(0, 0);
+}
+
+function updateProgress() {
+  const inputs = document.querySelectorAll('.ans');
+  const filled = Array.from(inputs).filter(input => input.value.trim() !== '').length;
+  $('#progressText').textContent = `已填写 ${filled} / ${questions.length}`;
+  $('#progressFill').style.width = questions.length
+    ? `${(filled / questions.length) * 100}%`
+    : '0%';
+}
+
+function diffHTML(user, correct) {
+  const a = String(user);
+  const b = String(correct);
+  const al = a.toLowerCase();
+  const bl = b.toLowerCase();
+  const n = al.length;
+  const m = bl.length;
+  const dp = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+
+  for (let i = n - 1; i >= 0; i--) {
+    for (let j = m - 1; j >= 0; j--) {
+      dp[i][j] = al[i] === bl[j]
+        ? dp[i + 1][j + 1] + 1
+        : Math.max(dp[i + 1][j], dp[i][j + 1]);
+    }
+  }
+
+  const userOps = [];
+  const correctOps = [];
+  let i = 0;
+  let j = 0;
+
+  while (i < n && j < m) {
+    if (al[i] === bl[j]) {
+      userOps.push({ ch: a[i], ok: true });
+      correctOps.push({ ch: b[j], ok: true });
+      i++;
+      j++;
+    } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+      userOps.push({ ch: a[i], ok: false });
+      i++;
+    } else {
+      correctOps.push({ ch: b[j], ok: false });
+      j++;
+    }
+  }
+  while (i < n) userOps.push({ ch: a[i++], ok: false });
+  while (j < m) correctOps.push({ ch: b[j++], ok: false });
+
+  const renderChar = ch => ch === ' ' ? '&nbsp;' : esc(ch);
+  return {
+    user: userOps.map(op => op.ok
+      ? renderChar(op.ch)
+      : `<span class="ch-bad">${renderChar(op.ch)}</span>`).join(''),
+    correct: correctOps.map(op => op.ok
+      ? renderChar(op.ch)
+      : `<span class="ch-miss">${renderChar(op.ch)}</span>`).join('')
+  };
+}
+
+function grade() {
+  const inputs = document.querySelectorAll('.ans');
+  const results = questions.map((item, index) => {
+    const raw = inputs[index] ? inputs[index].value : '';
+    const answer = raw.trim();
+    return {
+      item,
+      answer,
+      blank: answer === '',
+      correct: answer !== '' && answer.toLowerCase() === item.word.toLowerCase()
+    };
+  });
+
+  const total = results.length;
+  const correctCount = results.filter(result => result.correct).length;
+  const blankCount = results.filter(result => result.blank).length;
+  const misspelledCount = total - correctCount - blankCount;
+  const accuracy = total ? Math.round((correctCount / total) * 1000) / 10 : 0;
+  const accuracyText = formatPercent(accuracy);
+
+  const wrong = results.filter(result => !result.correct);
+  const wrongSet = new Set(wrong.map(result => result.item.word));
+
+  $('#score').textContent = accuracyText;
+  $('#stats').textContent =
+    `正确 ${correctCount} · 拼写错误 ${misspelledCount} · 未作答 ${blankCount} · 总题数 ${total}`;
+
+  const advice = [];
+  if (accuracy === 100) {
+    advice.push('全部正确，非常棒！建议隔天再测一轮，巩固记忆。');
+  } else if (accuracy >= 90) {
+    advice.push('整体掌握得很扎实，把剩余错题弄懂，再测一轮就能冲击满分。');
+  } else if (accuracy >= 75) {
+    advice.push('大部分单词已经掌握，建议重点复习错题中的形近词和拼写细节。');
+  } else if (accuracy >= 60) {
+    advice.push('基础尚可，但仍有不少漏洞。建议先复盘错题，再通读下面的词库。');
+  } else {
+    advice.push('这次正确率偏低，不用灰心。建议先通读词库，再重新随机测一轮。');
+  }
+
+  if (blankCount > 0) {
+    advice.push(`有 ${blankCount} 题未作答（按错误计算）。下次可以先写下有把握的答案，不确定的也要根据词性尝试拼写。`);
+  }
+  if (misspelledCount > 0) {
+    advice.push(`有 ${misspelledCount} 题拼写错误。建议对照下面的错题，把写错的字母单独记下来。`);
+  }
+  if (wrong.length > 0) {
+    advice.push('复盘方法：遮住英文，只看中文和词性回忆拼写；写完对照词库，把错词抄写一遍，隔天再测。');
+  }
+
+  $('#advice').innerHTML = advice.map(text => `<p>${esc(text)}</p>`).join('');
+
+  if (!wrong.length) {
+    $('#wrongList').innerHTML = '<p class="muted">全部正确，没有错题。</p>';
+  } else {
+    $('#wrongList').innerHTML = wrong.map(result => {
+      const index = results.indexOf(result) + 1;
+      let userHTML;
+      let correctHTML;
+
+      if (result.blank) {
+        userHTML = '<span class="blank">未作答</span>';
+        correctHTML = `<span class="ch-ok">${esc(result.item.word)}</span>`;
+      } else {
+        const diff = diffHTML(result.answer, result.item.word);
+        userHTML = diff.user;
+        correctHTML = diff.correct;
+      }
+
+      return `<div class="wrong-item">
+        <div class="wrong-head">
+          <span class="num">${String(index).padStart(2, '0')}</span>
+          <span class="prompt"><span class="pos">${esc(result.item.pos)}</span>${esc(result.item.cn)}</span>
+        </div>
+        <div class="answer-grid">
+          <div>
+            <span class="label">你的拼写</span>
+            <span class="spell user">${userHTML}</span>
+          </div>
+          <div>
+            <span class="label">正确拼写</span>
+            <span class="spell correct">${correctHTML}</span>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  $('#bankBody').innerHTML = WORDS.map((item, index) => {
+    const marked = wrongSet.has(item.word) ? ' class="is-wrong"' : '';
+    return `<tr${marked}>
+      <td>${index + 1}</td>
+      <td class="word">${esc(item.word)}</td>
+      <td>${esc(item.pos)}</td>
+      <td>${esc(item.cn)}</td>
+    </tr>`;
+  }).join('');
+
+  $('#result').hidden = false;
+  $('#quiz').hidden = true;
+  window.scrollTo(0, 0);
+}
+
+$('#questionList').addEventListener('input', event => {
+  if (event.target.classList.contains('ans')) updateProgress();
+});
+
+$('#questionList').addEventListener('keydown', event => {
+  if (event.key !== 'Enter' || !event.target.classList.contains('ans')) return;
+  event.preventDefault();
+
+  const inputs = Array.from(document.querySelectorAll('.ans'));
+  const index = inputs.indexOf(event.target);
+  if (index >= 0 && index < inputs.length - 1) {
+    inputs[index + 1].focus();
+  } else {
+    $('#submitBtn').focus();
+  }
+});
+
+$('#submitBtn').addEventListener('click', grade);
+$('#retryBtn').addEventListener('click', startQuiz);
+
+startQuiz();
+</script>
+</body>
+</html>
+
+
+
