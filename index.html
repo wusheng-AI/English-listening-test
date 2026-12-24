@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>基础及核心词汇听写库 · English Dictation</title>
+<style>
+:root {
+  --navy: #15243c;
+  --navy-2: #203658;
+  --ink: #1f2937;
+  --muted: #6b7280;
+  --cream: #f7f2e7;
+  --paper: #fffdf8;
+  --gold: #c79a4b;
+  --red: #b5483e;
+  --line: #e5dccb;
+  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Songti SC", "STSong", SimSun, serif;
+  --font-ui: "Segoe UI", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  background:
+    radial-gradient(900px 500px at 82% -10%, rgba(199, 154, 75, .14), transparent 62%),
+    radial-gradient(720px 420px at 4% 16%, rgba(21, 36, 60, .07), transparent 60%),
+    var(--cream);
+}
+a { color: inherit; }
+.flag-ribbon {
+  height: 4px;
+  background: linear-gradient(90deg, var(--navy) 0 44%, #fff8ec 44% 56%, var(--red) 56% 100%);
+}
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 24px 56px;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 2px 0 18px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.logo {
+  position: relative;
+  flex: 0 0 auto;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--navy);
+  color: var(--paper);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -2px;
+  box-shadow: 0 12px 28px rgba(21, 36, 60, .20);
+}
+.logo-flag {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  width: 23px;
+  height: 17px;
+  border: 2px solid var(--paper);
+  border-radius: 5px;
+  box-shadow: 0 3px 8px rgba(21, 36, 60, .18);
+}
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+  min-width: 0;
+}
+.kicker {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.brand-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--navy);
+}
+.header-note {
+  flex: 0 0 auto;
+  font-family: var(--font-display);
+  font-size: 14px;
+  color: var(--navy);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  background: rgba(255, 253, 248, .6);
+  letter-spacing: 1px;
+}
+.hero {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.3fr .7fr;
+  gap: 30px;
+  align-items: center;
+  padding: 44px 48px;
+  border-radius: 28px;
+  border: 1px solid rgba(199, 154, 75, .28);
+  background: linear-gradient(140deg, #fffdf8 0%, #fbf5ea 65%, #f4e9d6 100%);
+  box-shadow: 0 22px 60px rgba(21, 36, 60, .10);
+}
+.hero::after {
+  content: "Aa";
+  position: absolute;
+  right: 26%;
+  bottom: -128px;
+  font-family: var(--font-display);
+  font-size: 330px;
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(21, 36, 60, .035);
+  transform: rotate(-6deg);
+  pointer-events: none;
+}
+.hero-copy { position: relative; z-index: 1; }
+.eyebrow {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 2.6px;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.hero h1 {
+  margin: 14px 0;
+  font-family: var(--font-display);
+  font-size: clamp(40px, 6vw, 68px);
+  line-height: 1.05;
+  letter-spacing: -1px;
+  color: var(--navy);
+  font-weight: 700;
+}
+.hero h1 span {
+  color: var(--red);
+  font-style: italic;
+}
+.hero p {
+  margin: 0;
+  max-width: 560px;
+  color: #4b5563;
+  font-size: 15px;
+  line-height: 1.85;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+.chip {
+  font-size: 12px;
+  color: #4b5563;
+  background: rgba(21, 36, 60, .045);
+  border: 1px solid rgba(21, 36, 60, .08);
+  border-radius: 999px;
+  padding: 6px 11px;
+}
+.hero-side {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 240px;
+  text-align: center;
+}
+.hero-letter {
+  font-family: var(--font-display);
+  font-size: clamp(104px, 15vw, 188px);
+  font-weight: 700;
+  line-height: .85;
+  color: var(--navy);
+}
+.hero-rule {
+  width: 78px;
+  height: 4px;
+  margin: 18px auto 14px;
+  border-radius: 2px;
+  background: var(--gold);
+}
+.hero-word {
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #8a7a5f;
+}
+.section { margin-top: 38px; }
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 16px;
+}
+.section-head h2 {
+  margin: 5px 0 0;
+  font-family: var(--font-display);
+  font-size: 30px;
+  line-height: 1.2;
+  color: var(--navy);
+}
+.section-note {
+  margin: 0;
+  color: #7b756b;
+  font-size: 13px;
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 190px;
+  padding: 22px 22px 18px;
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 10px 26px rgba(21, 36, 60, .06);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(199, 154, 75, .55);
+  box-shadow: 0 18px 38px rgba(21, 36, 60, .12);
+}
+.card:focus-visible {
+  outline: 3px solid rgba(199, 154, 75, .6);
+  outline-offset: 3px;
+}
+.card-kicker {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.card-range {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -1px;
+  color: var(--navy);
+}
+.card-meta {
+  margin-top: 6px;
+  color: #7b756b;
+  font-size: 13px;
+}
+.card-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid rgba(21, 36, 60, .08);
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 700;
+}
+.card-action .arrow {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--red);
+  transition: transform .18s ease;
+}
+.card:hover .arrow { transform: translateX(4px); }
+.card--essential { border-color: rgba(199, 154, 75, .42); }
+.card--essential .card-kicker { color: var(--red); }
+.core-note {
+  margin: 22px 0 0;
+  padding: 14px 16px;
+  border: 1px dashed rgba(21, 36, 60, .16);
+  border-radius: 12px;
+  background: rgba(21, 36, 60, .035);
+  color: #6b7280;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 42px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(21, 36, 60, .1);
+  color: #8a8378;
+  font-size: 12px;
+  letter-spacing: .5px;
+}
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; padding: 36px 34px; }
+  .hero-side { display: none; }
+  .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .page { padding: 18px 14px 44px; }
+  .header-note { display: none; }
+  .brand-title { font-size: 17px; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; font-size: 24px; }
+  .hero { padding: 28px 24px; border-radius: 22px; }
+  .section-head { align-items: flex-start; flex-direction: column; gap: 6px; }
+  .section-head h2 { font-size: 26px; }
+  .card-grid { grid-template-columns: 1fr; }
+  .card { min-height: 172px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="flag-ribbon" aria-hidden="true"></div>
+
+<div class="page">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        Aa
+        <svg class="logo-flag" viewBox="0 0 40 28" aria-hidden="true">
+          <defs>
+            <clipPath id="indexFlagClip"><rect width="40" height="28" rx="6"/></clipPath>
+          </defs>
+          <g clip-path="url(#indexFlagClip)">
+            <rect width="40" height="28" fill="#012169"/>
+            <path d="M0 0 L40 28 M40 0 L0 28" stroke="#ffffff" stroke-width="5.4"/>
+            <path d="M0 0 L40 28 M40 0 L0 28" stroke="#C8102E" stroke-width="2.7"/>
+            <path d="M20 0 V28 M0 14 H40" stroke="#ffffff" stroke-width="8.8"/>
+            <path d="M20 0 V28 M0 14 H40" stroke="#C8102E" stroke-width="5"/>
+          </g>
+        </svg>
+      </div>
+      <div class="brand-copy">
+        <span class="kicker">English Dictation</span>
+        <span class="brand-title">基础及核心词汇听写库</span>
+      </div>
+    </div>
+    <span class="header-note">60 – 83及1-20</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Vocabulary Library</span>
+        <h1>Pick a set.<br><span>Start dictating.</span></h1>
+        <p>选择词汇范围，直接开始听写。每轮 30-60 题，中译英，只显示词性和释义。</p>
+        <div class="chips">
+          <span class="chip">随机 30-60 题</span>
+          <span class="chip">词性提示</span>
+          <span class="chip">无音标</span>
+          <span class="chip">写完统一批改</span>
+        </div>
+      </div>
+      <div class="hero-side" aria-hidden="true">
+        <div class="hero-letter">Aa</div>
+        <div class="hero-rule"></div>
+        <div class="hero-word">vocabulary</div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="rangeTitle">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Choose a range</span>
+          <h2 id="rangeTitle">选择词汇范围</h2>
+        </div>
+        <p class="section-note">点击卡片即可跳转到对应听写页面</p>
+      </div>
+
+      <div class="card-grid">
+        <a class="card" href="/Basics/Basics-Category.html" aria-label="基础词汇 60 到 63，196 个单词，开始听写">
+          <span class="card-kicker">Base Vocabulary</span>
+          <span class="card-range">1-20</span>
+          <span class="card-meta">核心词汇及核心词汇(基础)</span>
+          <span class="card-action">开始听写 <span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+
+        <a class="card" href="/Advanced/Advanced-Category.html" aria-label="基础词汇 64 到 66，174 个单词，开始听写">
+          <span class="card-kicker">Base Vocabulary</span>
+          <span class="card-range">64–83</span>
+          <span class="card-meta">基础词汇及核心词汇(进阶) </span>
+          <span class="card-action">开始听写 <span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+
+        <a class="card" href="/High difficulty/High-difficulty.html" aria-label="基础词汇 64 到 66，174 个单词，开始听写">
+          <span class="card-kicker">Base Vocabulary</span>
+          <span class="card-range">64–83</span>
+          <span class="card-meta">基础词汇及核心词汇(高难) </span>
+          <span class="card-action">开始听写 <span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+
+      <p class="core-note">当前收录基础词汇和核心词汇。</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>English Dictation · Vocabulary Library</span>
+    <span>基础词汇及核心词汇总集</span>
+  </footer>
+</div>
+
+</body>
+</html>
